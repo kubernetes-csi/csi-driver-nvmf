@@ -13,9 +13,9 @@ spec:
       labels:
         app: csi-nvmf-controller
     spec:
-      serviceAccount: csi-nvmf-controller-sa
+      serviceAccountName: csi-nvmf-controller-sa
       containers:
-        - name:  csi-provisioner
+        - name: csi-provisioner
           image: registry.k8s.io/sig-storage/csi-provisioner:v3.3.0
           imagePullPolicy: "IfNotPresent"
           args:
@@ -27,7 +27,6 @@ spec:
           volumeMounts:
             - name: socket-dir
               mountPath: /csi
-
         - name: csi-attacher
           image: registry.k8s.io/sig-storage/csi-attacher:v4.2.0
           imagePullPolicy: "IfNotPresent"
@@ -41,7 +40,6 @@ spec:
           volumeMounts:
             - name: socket-dir
               mountPath: /csi
-
         - name: csi-nvmf-plugin
           image: nvmfplugin:latest
           imagePullPolicy: "IfNotPresent"
@@ -57,13 +55,10 @@ spec:
             - name: volume-map
               mountPath: /var/lib/kubelet/plugins/csi.nvmf.com/volumes
               mountPropagation: "HostToContainer"
-
       volumes:
         - name: socket-dir
           emptyDir: {}
         - name: volume-map
           hostPath:
-            path:  /var/lib/kubelet/plugins/csi.nvmf.com/volumes
+            path: /var/lib/kubelet/plugins/csi.nvmf.com/volumes
             type: DirectoryOrCreate
-
-
